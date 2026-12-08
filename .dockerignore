@@ -1,0 +1,13 @@
+.git
+.gitignore
+.venv
+__pycache__
+*.pyc
+.pytest_cache
+storage/
+logs/
+.env
+.DS_Store
+*.egg-info
+.graphifyignore
+.graphify/

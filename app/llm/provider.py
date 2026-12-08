@@ -43,4 +43,37 @@ def get_llm_and_embeddings() -> LLMAndEmbeddings:
         )
         return LLMAndEmbeddings(llm=llm, embeddings=embeddings)
 
+    elif provider == "bedrock":
+        try:
+            from langchain_aws import BedrockLLM
+            from langchain_aws.embeddings import BedrockEmbeddings
+        except ImportError:
+            raise RuntimeError(
+                "Dependencias de Bedrock no disponibles. Instala 'langchain-aws'."
+            )
+
+        # Configurar credenciales Bedrock
+        bedrock_kwargs = {
+            "region_name": settings.bedrock_region,
+        }
+        if settings.bedrock_access_key and settings.bedrock_secret_key:
+            bedrock_kwargs.update({
+                "aws_access_key_id": settings.bedrock_access_key,
+                "aws_secret_access_key": settings.bedrock_secret_key,
+            })
+        # Si no proporcionas credenciales, se usan las del perfil IAM local
+
+        llm = BedrockLLM(
+            model_id=settings.bedrock_model_id,
+            model_kwargs={"temperature": 0},
+            region_name=settings.bedrock_region,
+        )
+
+        embeddings = BedrockEmbeddings(
+            model_id=settings.bedrock_embeddings_model,
+            region_name=settings.bedrock_region,
+        )
+
+        return LLMAndEmbeddings(llm=llm, embeddings=embeddings)
+
     raise ValueError(f"PROVIDER no soportado: {settings.provider!r}")
