@@ -1,3 +1,23 @@
 
 # graphify-axet
 .graphify/
+
+# Secretos y variables de entorno
+.env
+
+# Python cache
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+
+# Datos generados / storage
+storage/
+
+# Egg info
+*.egg-info/
+
+# Archivos temporales
+salida.txt
+debug_*.py
